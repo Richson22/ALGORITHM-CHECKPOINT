@@ -1,0 +1,41 @@
+ALGORITHM Analyze_Sentence
+// This algorithm reads a sentence character by character, ending with a point ('.'),
+// and it determines its total length, number of words, and number of vowels.
+VAR
+  sentence: STRING
+  total_length: INTEGER
+  word_count: INTEGER
+  vowel_count: INTEGER
+  i: INTEGER
+  current_char: CHAR
+
+BEGIN
+  total_length := 0
+  word_count := 0
+  vowel_count := 0
+
+  REPEAT
+    READ(current_char)
+    total_length := total_length + 1
+
+    IF current_char = ' ' OR current_char = '.' THEN
+      word_count := word_count + 1
+    ENDIF
+
+    IF current_char = 'a' OR current_char = 'e' OR current_char  = 'i' OR current_char = 'o' OR current_char = 'u' OR current_char = 'A' OR current_char = 'E' OR current_char = 'I' OR current_char = 'O' OR current_char = 'U' THEN
+      vowel_count := vowel_count + 1
+    ENDIF
+  UNTIL current_char = '.'
+
+  PRINT("Total length: ", total_length)
+  PRINT("Number of words: ", word_count)
+  PRINT("Number of vowels: ", vowel_count)
+END
+
+// Example usage:
+// Input: "Roses are Red, Violets are Blue, Unexpected error on line 32."
+// Output: Total length: 61
+//         Number of words: 11  
+//         Number of vowels: 21
+
+
